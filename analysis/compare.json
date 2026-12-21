@@ -17,7 +17,12 @@
    "ritual / propriety": 0.0,
    "learn": 1.7,
    "heart": 3.5,
-   "dream": 2.2
+   "dream": 2.2,
+   "family / filial": 0.9,
+   "friend": 3.9,
+   "happy / happiness": 2.2,
+   "nature (water, mountain\u2026)": 1.3,
+   "Heaven": 0.0
   },
   "counts": {
    "you": 182,
@@ -35,7 +40,12 @@
    "ritual / propriety": 0,
    "learn": 4,
    "heart": 8,
-   "dream": 5
+   "dream": 5,
+   "family / filial": 2,
+   "friend": 9,
+   "happy / happiness": 5,
+   "nature (water, mountain\u2026)": 3,
+   "Heaven": 0
   }
  },
  "analects": {
@@ -56,7 +66,12 @@
    "ritual / propriety": 2.4,
    "learn": 2.3,
    "heart": 0.1,
-   "dream": 0.0
+   "dream": 0.0,
+   "family / filial": 3.8,
+   "friend": 1.1,
+   "happy / happiness": 0.1,
+   "nature (water, mountain\u2026)": 0.8,
+   "Heaven": 1.1
   },
   "counts": {
    "you": 227,
@@ -74,7 +89,12 @@
    "ritual / propriety": 69,
    "learn": 66,
    "heart": 2,
-   "dream": 0
+   "dream": 0,
+   "family / filial": 108,
+   "friend": 30,
+   "happy / happiness": 2,
+   "nature (water, mountain\u2026)": 23,
+   "Heaven": 30
   }
  },
  "daodejing": {
@@ -95,7 +115,12 @@
    "ritual / propriety": 0.2,
    "learn": 0.7,
    "heart": 0.0,
-   "dream": 0.0
+   "dream": 0.0,
+   "family / filial": 1.2,
+   "friend": 0.0,
+   "happy / happiness": 0.5,
+   "nature (water, mountain\u2026)": 1.5,
+   "Heaven": 3.8
   },
   "counts": {
    "you": 5,
@@ -113,7 +138,12 @@
    "ritual / propriety": 2,
    "learn": 7,
    "heart": 0,
-   "dream": 0
+   "dream": 0,
+   "family / filial": 12,
+   "friend": 0,
+   "happy / happiness": 5,
+   "nature (water, mountain\u2026)": 16,
+   "Heaven": 39
   }
  }
 }

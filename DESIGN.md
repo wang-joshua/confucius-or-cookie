@@ -1,4 +1,4 @@
-# Confucius or Cookie? — Design Doc (v3: the 3D restaurant)
+# Confucius or Cookie? — Design Doc (v5: the 3D restaurant)
 
 Final project for CHIN 3400 · Joshua Wang
 
@@ -10,21 +10,27 @@ The restaurant is the "packaging" and the study is what's behind it. Even the de
 ## The two rooms
 | Object | What it opens |
 |---|---|
-| Giant takeout box | The quiz: reach in, pull a cookie, crack it, guess Confucius/Lao Zi or fortune (10 from a pool of 24) |
-| Confucius and Lao Zi's table | Dinner: hand them a fortune, and each answers with a real passage (6 fortunes, 12 passages) |
-| Menu board | The analysis, as menu "dishes": you, will, success, missing virtue and government, the "He who…" voice, Western quotes, the four types, chef's note |
+| Takeout box on the counter | The quiz: reach in, pull a cookie, crack it, guess Confucius/Lao Zi or fortune (10 from a pool of 24). Each philosopher answer shows the closest real fortune in the dataset and what changed |
+| Confucius and Lao Zi's table | Dinner: hand them a fortune slip, and each answers with a real passage. Their name icons are portraits rendered from their 3D heads (6 fortunes, 12 passages) |
+| Gumball machine | A fortune machine: the machine shakes, a capsule drops and opens, and a real fortune from the 244 unfolds with its type |
+| Lucky bamboo | Dracaena, not real bamboo, sold as "Chinese" luck |
+| Menu board | The analysis, as menu "dishes": you, will, success, missing virtue and government, in three short courses (what fortunes serve, what's sold out, from the chef) |
 | Kitchen door | The back office: who writes fortunes (Donald Lau, Wonton Food) and the 244-fortune wall with filters |
 | History wall | The timeline from Kyoto in the 1870s to 1992 |
 | Lucky cat | Maneki-neko is Japanese too |
 | Register | Your receipt: quiz results and "What I learned" |
-| Painting | Portal to the study (ink-wash transition) |
-| Bamboo shelf | All 12 philosophy passages in full, with Chinese, pinyin, a key term and an "as a fortune" rewrite |
+| Painting | Portal to the study: the camera zooms into the painting, an ink-wash landscape fills the screen, then zooms out from the moon gate |
+| Bamboo shelf | All 12 philosophy passages in full, with Chinese, pinyin, a key term and the closest real fortune; each one rolls open like a scroll |
+| Legge's books | Who translated these texts (James Legge, with Wang Tao) and why so many fortunes sound like his Victorian English |
 | Writing desk | Key ideas the fortunes never mention: junzi, de, li, Dao, wuwei, government |
 | Hanging scroll | Daodejing 64 in full vs. the "thousand li" fortune |
 | Pine | Analects IX.27 and nature imagery |
 | Ox | Who was Lao Zi |
 | Bronze ding | Who was Confucius, and the role of ritual |
-| Moon gate | Back to the restaurant |
+| Moon gate | Back to the restaurant (same zoom transition, in reverse) |
+
+## Study layout
+The back wall has the bamboo library, the hanging scroll and the moon gate. Along the left wall, in one row, are the pine under the moon window, Legge's books and the bronze ding. The writing desk sits on a rug in the middle. Lao Zi's ox waits on the right, facing the moon gate, as if ready to head west.
 
 ## Look
 - **Restaurant:** takeout red `#B5161E`, carton white, gold `#E8B23A`, jade plaster, black-and-white checker floor, night-blue background. Signage in Ultra, printed slips and receipts in Courier Prime.

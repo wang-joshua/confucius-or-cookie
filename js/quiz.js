@@ -97,7 +97,10 @@ whenWorld(() => {
       $("py").textContent = q.py;
       $("full").textContent = q.full ? `Full passage: "${q.full}"` : ""; $("full").hidden = !q.full;
       $("term").innerHTML = `<b lang="zh-Hant">${esc(q.term[0])}</b><span><i>${esc(q.term[1])}</i>: ${esc(q.term[2])}</span>`;
-      $("fv").innerHTML = `<p>If it were a fortune (my rewrite):</p><div>${esc(q.fv)}</div>`; $("fv").hidden = false;
+      $("fv").innerHTML = q.pair
+        ? `<p>Closest real fortune in the dataset:</p><div>${esc(q.pair.f)}</div><p class="pd">${esc(q.pair.diff)}</p>`
+        : `<p>Closest real fortune in the dataset:</p><p class="pd">None. Not one of the 244 fortunes tries a paradox like this.</p>`;
+      $("fv").hidden = false;
       $("note").textContent = q.note;
     } else {
       $("fv").hidden = true;

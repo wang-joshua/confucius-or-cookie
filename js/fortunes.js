@@ -1059,5 +1059,30 @@ window.COMPARE = {
 "fortunes": 2.2,
 "analects": 0.0,
 "daodejing": 0.0
+},
+"family / filial": {
+"fortunes": 0.9,
+"analects": 3.8,
+"daodejing": 1.2
+},
+"friend": {
+"fortunes": 3.9,
+"analects": 1.1,
+"daodejing": 0.0
+},
+"happy / happiness": {
+"fortunes": 2.2,
+"analects": 0.1,
+"daodejing": 0.5
+},
+"nature (water, mountain…)": {
+"fortunes": 1.3,
+"analects": 0.8,
+"daodejing": 1.5
+},
+"Heaven": {
+"fortunes": 0.0,
+"analects": 1.1,
+"daodejing": 3.8
 }
 };

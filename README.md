@@ -21,7 +21,7 @@ To change something later, open the file on GitHub, click the pencil icon, edit 
 - `index.html`: the page
 - `css/style.css`: all styling
 - `js/world.js`: the 3D restaurant and study, built from voxels with three.js
-- `js/ui.js`: clicking objects, the panels, the menu analysis, the fortune wall, the receipt, the bamboo library
+- `js/ui.js`: clicking objects, the panels, room transitions, the dinner, the gumball machine, the menu analysis, the fortune wall, the receipt, the bamboo library
 - `js/quiz.js`: the takeout-box quiz
 - `js/content.js`: the text for every object, including the dinner conversation
 - `js/quiz-data.js`: the 24 quiz quotes with explanations

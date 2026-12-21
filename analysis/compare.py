@@ -13,7 +13,11 @@ pats = {"you": r"\b(you|your|yours|yourself|yourselves)\b", "will": r"\bwill\b",
         "virtue": r"\bvirtu(e|es|ous)\b", "superior man": r"\bsuperior man\b", "Tao / the Way": r"\btao\b|\bthe way\b",
         "sage": r"\bsage\b", "ruler / government": r"\b(ruler|rulers|govern|government|governing|prince|princes|state|kingdom)\b",
         "ritual / propriety": r"\b(rules of propriety|propriety|ceremon(y|ies)|ritual)\b", "learn": r"\blearn(ing|ed|s)?\b",
-        "heart": r"\bheart\b", "dream": r"\bdreams?\b"}
+        "heart": r"\bheart\b", "dream": r"\bdreams?\b",
+        "family / filial": r"\b(filial|parents?|father|fathers|mother|family|families|brothers?|elder|elders)\b",
+        "friend": r"\bfriends?(hip)?\b", "happy / happiness": r"\bhapp(y|iness|ily)\b",
+        "nature (water, mountain…)": r"\b(water|waters|mountain|mountains|river|rivers|tree|trees|valley|sea|seas)\b",
+        "Heaven": r"\bheaven\b"}
 out = {}
 for name, t in texts.items():
     w = words(t); low = " ".join(w)

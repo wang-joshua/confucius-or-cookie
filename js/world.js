@@ -17,7 +17,7 @@
       noGL: true, error: String(err && err.message || err).slice(0, 160), current: "restaurant", canPan: false,
       setScene(n) { this.current = n; }, pickAt() { return null; }, hover() {}, visited() {}, panBy() {},
       screenOf() { return { x: innerWidth / 2, y: innerHeight / 2 }; },
-      ids: { restaurant: ["box", "table", "menu", "kitchen", "calendar", "cat", "register", "painting"], study: ["shelf", "desk", "scroll", "pine", "ox", "vessel", "gate"] }
+      ids: { restaurant: ["box", "table", "menu", "kitchen", "calendar", "cat", "register", "gumball", "bamboo", "painting"], study: ["shelf", "desk", "scroll", "pine", "legge", "vessel", "ox", "gate"] }
     };
     document.body.classList.add("no-gl");
     dispatchEvent(new Event("worldready"));
@@ -205,7 +205,7 @@
     box(cat, 0.3, 1.6, 1.16, 0.2, 0.12, 0.02, BLK); box(cat, 0.85, 1.6, 1.16, 0.2, 0.12, 0.02, BLK); box(cat, 0.62, 1.38, 1.16, 0.16, 0.1, 0.02, 0xE8857C);
     box(cat, 0, 1.0, 0, 1.4, 0.16, 1.24, RED); box(cat, 0.58, 0.84, 1.2, 0.26, 0.26, 0.1, GOLD);
     box(cat, 0.3, 0.2, 1.18, 0.8, 0.55, 0.08, GOLD);
-    const arm = group(cat, 1.25, 1.0, 0.65); box(arm, -0.15, 0, -0.25, 0.42, 1.1, 0.5, W); box(arm, -0.15, 1.0, -0.25, 0.42, 0.22, 0.5, 0xF2A7A0);
+    const arm = group(cat, 1.42, 1.05, 0.62); box(arm, 0, 0, -0.24, 0.38, 1.05, 0.48, W); box(arm, 0, 0.95, -0.24, 0.38, 0.22, 0.48, 0xF2A7A0);
     cat.userData.arm = arm;
     box(cat, -0.1, 0.0, -0.1, 0.25, 0.25, 0.6, W);
     interactive("restaurant", "cat", cat, new THREE.Vector3(13.9, 7.0, 2.0));
@@ -224,7 +224,8 @@
       x.font = "28px Ultra, serif"; x.textAlign = "center"; x.fillText("THANK YOU", c, 198); });
     plane(tb, pag, 0.15, 0.15, 2.21, 2.3, 1.95, "z");
     plane(tb, pag, 2.61, 0.15, 0.1, 2.0, 1.95, "x");
-    interactive("restaurant", "box", tb, new THREE.Vector3(10.7, 7.5, 2.0));
+    tb.scale.setScalar(0.62); tb.position.set(8.9, 3.45, 1.45);
+    interactive("restaurant", "box", tb, new THREE.Vector3(9.7, 6.1, 2.2));
     R.userData.box = tb;
 
     /* kitchen door on the left wall */
@@ -249,21 +250,34 @@
       x.fillStyle = "#B8321E"; x.fillRect(60, 360, 40, 40); x.fillStyle = "#F3E9D2"; x.font = "30px 'LXGW WenKai TC', serif"; x.fillText("道", 64, 392);
     });
     plane(pt, land, 0.32, 4.1, 7.6, 7.8, 4.0, "x");
+    R.userData.landImg = land.image.toDataURL("image/png");
     interactive("restaurant", "painting", pt, new THREE.Vector3(0.9, 9.2, 11.5));
 
-    /* lanterns */
-    R.userData.lanterns = [];
-    [[15.5, 15.5], [15, 7.5], [5.5, 6.5]].forEach(([x, z]) => {
-      const L = group(R, x, 11.5, z);
-      box(L, -0.03, -3, -0.03, 0.06, 3, 0.06, 0x2a1e17, { cast: false });
-      box(L, -0.7, -4.6, -0.7, 1.4, 1.6, 1.4, 0xD42A20); box(L, -0.5, -4.4, -0.85, 1.0, 1.2, 0.1, 0xE8504A, { cast: false });
-      box(L, -0.45, -3.1, -0.45, 0.9, 0.18, 0.9, 0xD9A93A); box(L, -0.45, -4.78, -0.45, 0.9, 0.18, 0.9, 0xD9A93A);
-      box(L, -0.06, -5.6, -0.06, 0.12, 0.8, 0.12, 0xD42A20, { cast: false });
-      R.userData.lanterns.push(L);
-    });
-    /* lucky bamboo */
-    box(R, 18.8, 0, 5.0, 0.9, 0.9, 0.9, 0x2E5E4E);
-    [[19.0, 5.2, 3.2], [19.3, 5.4, 2.6], [19.1, 5.6, 3.8]].forEach(([x, z, h]) => { box(R, x, 0.9, z, 0.14, h, 0.14, 0x6E9B3E); box(R, x - 0.2, 0.9 + h - 0.4, z - 0.1, 0.5, 0.3, 0.3, 0x5D8C35); });
+    /* lucky bamboo (clickable) */
+    const bb = group(R);
+    box(bb, 18.8, 0, 5.0, 0.9, 0.9, 0.9, 0x2E5E4E); box(bb, 18.7, 0.85, 4.9, 1.1, 0.12, 1.1, 0x244A3D);
+    [[19.0, 5.2, 3.2], [19.3, 5.4, 2.6], [19.1, 5.6, 3.8]].forEach(([x, z, h]) => { box(bb, x, 0.9, z, 0.14, h, 0.14, 0x6E9B3E); box(bb, x - 0.2, 0.9 + h - 0.4, z - 0.1, 0.5, 0.3, 0.3, 0x5D8C35); box(bb, x - 0.02, 0.9 + h * 0.45, z - 0.02, 0.18, 0.08, 0.18, 0x55803A); });
+    box(bb, 18.85, 0.4, 5.9, 0.8, 0.3, 0.02, 0xD42A20, { cast: false });
+    interactive("restaurant", "bamboo", bb, new THREE.Vector3(19.2, 6.0, 5.4));
+
+    /* red gumball fortune machine, next to the painting */
+    const gm = group(R, 1.5, 0, 17.4);
+    const GR = 0xC4161C, GRD = 0x8E1015, SIL = 0xC9CDD2;
+    box(gm, -0.9, 0, -0.9, 1.8, 0.35, 1.8, GRD); box(gm, -0.3, 0.35, -0.3, 0.6, 2.0, 0.6, GR);
+    box(gm, -0.8, 2.35, -0.8, 1.6, 1.5, 1.6, GR); box(gm, -0.85, 3.85, -0.85, 1.7, 0.18, 1.7, SIL);
+    box(gm, 0.8, 2.95, -0.35, 0.06, 0.7, 0.7, SIL); box(gm, 0.86, 3.12, -0.15, 0.22, 0.3, 0.3, 0x8A8F96);
+    box(gm, 0.8, 2.45, -0.32, 0.2, 0.36, 0.64, 0x2a1e17); box(gm, 0.8, 2.42, -0.36, 0.26, 0.06, 0.72, SIL);
+    const glass = new THREE.Mesh(new THREE.SphereGeometry(1.08, 28, 20), new THREE.MeshPhongMaterial({ color: 0xE8F2FF, transparent: true, opacity: 0.3, shininess: 120, specular: 0xffffff, depthWrite: false }));
+    glass.position.set(0, 5.0, 0); gm.add(glass);
+    const ballGeo = new THREE.SphereGeometry(0.21, 12, 10), ballCols = [0xE53935, 0xF2C14E, 0x2A6FDB, 0x3BA55D, 0xF6F4EE, 0xF08A24];
+    let bi = 0;
+    for (let y = -0.85; y <= 0.15; y += 0.36) for (let x = -0.8; x <= 0.8; x += 0.38) for (let z = -0.8; z <= 0.8; z += 0.38) {
+      if (x * x + y * y + z * z > 0.72) continue;
+      const m = new THREE.Mesh(ballGeo, mat(ballCols[bi++ % ballCols.length])); m.position.set(x + (bi % 3) * 0.04, 5.0 + y, z); m.castShadow = true; gm.add(m);
+    }
+    box(gm, -0.42, 6.02, -0.42, 0.84, 0.28, 0.84, GR); box(gm, -0.12, 6.3, -0.12, 0.24, 0.2, 0.24, SIL);
+    interactive("restaurant", "gumball", gm, new THREE.Vector3(1.6, 7.9, 17.4));
+    R.userData.gumball = gm;
 
     /* the philosophers' table */
     const tbl = group(R);
@@ -311,7 +325,7 @@
       hair: (p) => { box(p, -0.65, 4.0, -0.5, 1.3, 1.0, 0.25, 0xF5F3EE); box(p, -0.25, 5.05, -0.3, 0.5, 0.4, 0.5, 0xF5F3EE); box(p, -0.12, 5.45, -0.17, 0.24, 0.12, 0.24, 0x6b5a3a); } });
     // staff leaning on the table
     box(tbl, 13.8, 0, 8.3, 0.14, 5.2, 0.14, 0x6b4a2a);
-    interactive("restaurant", "table", tbl, new THREE.Vector3(10.6, 7.0, 10.6));
+    interactive("restaurant", "table", tbl, new THREE.Vector3(11.9, 6.1, 11.9));
     R.userData.people = [kong, lao];
   })();
 
@@ -377,35 +391,47 @@
       x.restore(); x.strokeStyle = "#5a4330"; x.lineWidth = 6; for (let i = 1; i < 6; i++) { x.beginPath(); x.moveTo(30 + i * 57, 30); x.lineTo(30 + i * 57, 370); x.stroke(); }
     });
     plane(S, win, 0.06, 3.2, 5.0, 5.0, 5.0, "x");
-    const pn = group(S);
+    /* potted pine under the moon window */
+    const pn = group(S, 0, 0, -3);
     box(pn, 1.0, 0, 9.6, 1.8, 1.1, 1.8, 0x4A5F6E); box(pn, 0.9, 1.1, 9.5, 2.0, 0.2, 2.0, 0x3B4E5C);
     box(pn, 1.7, 1.3, 10.3, 0.3, 2.6, 0.3, 0x4a3426); box(pn, 1.9, 3.5, 10.4, 0.25, 0.25, 1.2, 0x4a3426); box(pn, 1.2, 2.6, 10.3, 0.6, 0.22, 0.22, 0x4a3426);
-    [[0.4, 3.6, 10.6, 2.0], [1.4, 3.9, 10.9, 1.9], [0.6, 2.6, 9.6, 1.6], [1.6, 4.5, 10.0, 1.5]].forEach(([x, y, z, s]) => { box(pn, x, y, z, s, 0.55, s * 0.9, 0x2F4B37); box(pn, x + 0.2, y + 0.45, z + 0.15, s - 0.4, 0.35, s * 0.6, 0x3D5E45); });
-    interactive("study", "pine", pn, new THREE.Vector3(1.8, 6.6, 10.6));
+    [[0.4, 3.6, 10.6, 2.0], [1.4, 3.9, 10.9, 1.9], [0.6, 2.6, 9.6, 1.6], [1.6, 4.5, 10.0, 1.5]].forEach(([x, y, z, sz]) => { box(pn, x, y, z, sz, 0.55, sz * 0.9, 0x2F4B37); box(pn, x + 0.2, y + 0.45, z + 0.15, sz - 0.4, 0.35, sz * 0.6, 0x3D5E45); });
+    interactive("study", "pine", pn, new THREE.Vector3(1.8, 6.6, 7.6));
 
-    /* low writing desk with brush and ink */
-    const dk = group(S);
-    box(dk, 6.5, 0.05, 9.0, 7.0, 0.15, 5.0, 0x8E3B2C, { cast: false }); box(dk, 6.7, 0.2, 9.2, 6.6, 0.1, 4.6, 0xB04A36, { cast: false });
+    /* a woven rug that anchors the room */
+    box(S, 5.5, 0.04, 8.0, 9.0, 0.06, 7.0, 0x8E3B2C, { cast: false }); box(S, 5.8, 0.06, 8.3, 8.4, 0.05, 6.4, 0xB04A36, { cast: false });
+    box(S, 6.4, 0.08, 8.9, 7.2, 0.04, 5.2, 0x9C4030, { cast: false });
+
+    /* low writing desk with brush and ink, centered on the rug */
+    const dk = group(S, 0, 0, -0.4);
     box(dk, 7.5, 1.3, 9.8, 5.0, 0.3, 2.6, 0x3B2A1F);
-    [[7.6, 9.9], [12.2, 9.9], [7.6, 12.1], [12.2, 12.1]].forEach(([x, z]) => box(dk, x, 0.2, z, 0.3, 1.1, 0.3, 0x2E2119));
+    [[7.6, 9.9], [12.2, 9.9], [7.6, 12.1], [12.2, 12.1]].forEach(([x, z]) => box(dk, x, 0.1, z, 0.3, 1.2, 0.3, 0x2E2119));
     box(dk, 8.2, 1.6, 10.2, 2.2, 0.04, 1.6, 0xF6F1E3, { cast: false });
     box(dk, 10.9, 1.6, 10.3, 0.9, 0.18, 1.2, 0x1E1C1A); box(dk, 11.0, 1.7, 10.4, 0.5, 0.06, 0.5, 0x0c0b0a, { cast: false });
-    const brush = box(dk, 9.0, 1.75, 10.9, 1.8, 0.08, 0.08, 0x8a6a3f); box(dk, 8.8, 1.72, 10.9, 0.25, 0.12, 0.12, 0x1b1a17);
+    box(dk, 9.0, 1.75, 10.9, 1.8, 0.08, 0.08, 0x8a6a3f); box(dk, 8.8, 1.72, 10.9, 0.25, 0.12, 0.12, 0x1b1a17);
     box(dk, 12.0, 1.6, 11.2, 0.4, 0.6, 0.4, 0x5E7D6A);
-    box(dk, 9.6, 0.2, 12.9, 1.6, 0.3, 1.4, 0x2C3A63);
-    interactive("study", "desk", dk, new THREE.Vector3(10, 4.4, 11));
+    box(dk, 9.4, 0.1, 13.0, 1.8, 0.35, 1.5, 0x2C3A63);
+    interactive("study", "desk", dk, new THREE.Vector3(10, 4.2, 10.6));
 
-    /* bronze ritual ding */
-    const dg = group(S, 15.0, 0, 4.0);
+    /* James Legge's books: a Victorian side table along the left wall */
+    const lg = group(S, 0.7, 0, 11.9);
+    box(lg, 0, 0, 0, 2.4, 0.12, 2.4, 0x4A2418); box(lg, 0.1, 0, 0.1, 0.18, 2.2, 0.18, 0x3A1C12); box(lg, 2.12, 0, 0.1, 0.18, 2.2, 0.18, 0x3A1C12); box(lg, 0.1, 0, 2.12, 0.18, 2.2, 0.18, 0x3A1C12); box(lg, 2.12, 0, 2.12, 0.18, 2.2, 0.18, 0x3A1C12);
+    box(lg, -0.1, 2.2, -0.1, 2.6, 0.2, 2.6, 0x5A2C1C);
+    [[0x2F4A3A, 0.42], [0x6B1E22, 0.36], [0x23304F, 0.4], [0x4A3A22, 0.32]].forEach(([c, h], i) => { const y = 2.4 + [0, 0.42, 0.78, 1.18][i]; box(lg, 0.4 + i * 0.06, y, 0.45 - i * 0.04, 1.5, h, 1.15, c); box(lg, 0.38 + i * 0.06, y + h * 0.35, 0.44 - i * 0.04, 0.04, h * 0.3, 1.17, 0xC9A04A, { cast: false }); });
+    box(lg, 1.6, 2.4, 1.7, 0.4, 0.3, 0.4, 0x1b1a17); box(lg, 1.85, 2.7, 1.85, 0.04, 0.7, 0.04, 0xEDE6D3, { cast: false });
+    interactive("study", "legge", lg, new THREE.Vector3(1.9, 5.3, 13.1));
+
+    /* bronze ritual ding on a stand, last in the row along the left wall */
+    const dg = group(S, 0.5, 0, 16.6);
     box(dg, 0, 0, 0, 2.2, 0.6, 2.2, 0x3B2A1F);
     [[0.4, 0.4], [1.5, 0.4], [0.95, 1.5]].forEach(([x, z]) => box(dg, x, 0.6, z, 0.3, 0.8, 0.3, 0x55705F));
     box(dg, 0.2, 1.4, 0.2, 1.8, 1.1, 1.8, 0x5E7D6A); box(dg, 0.1, 2.4, 0.1, 2.0, 0.2, 2.0, 0x6C8B76);
     box(dg, 0.5, 2.6, 0.9, 0.18, 0.6, 0.4, 0x55705F); box(dg, 1.5, 2.6, 0.9, 0.18, 0.6, 0.4, 0x55705F);
     box(dg, 0.25, 1.75, 2.0, 1.7, 0.12, 0.04, 0x9FB8A4, { cast: false });
-    interactive("study", "vessel", dg, new THREE.Vector3(16.1, 5.0, 5.1));
+    interactive("study", "vessel", dg, new THREE.Vector3(1.6, 4.8, 17.7));
 
-    /* Lao Zi's ox, resting */
-    const ox = group(S, 14.2, 0, 12.6);
+    /* Lao Zi's ox, on the right, facing the moon gate as if waiting to head west */
+    const ox = group(S, 16.4, 0, 15.6); ox.rotation.y = Math.PI / 2;
     const OX = 0x4A4A48, OXD = 0x333331;
     box(ox, 0, 0, 0, 4.2, 1.6, 2.2, OX); box(ox, 0.2, 1.6, 0.2, 3.6, 0.6, 1.8, OX);
     box(ox, 3.6, 0.6, 0.45, 1.6, 1.5, 1.3, OXD); box(ox, 4.9, 0.6, 0.6, 0.6, 0.8, 1.0, 0x5A5550);
@@ -414,12 +440,8 @@
     box(ox, -0.3, 1.2, 1.0, 0.4, 0.15, 0.15, OXD); box(ox, -0.4, 0.6, 1.0, 0.15, 0.7, 0.15, OXD);
     box(ox, 0.3, 0, -0.2, 1.2, 0.4, 0.4, OXD); box(ox, 2.6, 0, -0.2, 1.2, 0.4, 0.4, OXD);
     box(ox, 1.2, 2.2, 0.5, 1.6, 0.25, 1.2, 0x8C2F24);
-    interactive("study", "ox", ox, new THREE.Vector3(16.4, 4.4, 13.8));
-
-    /* incense and a floor cushion */
-    box(S, 4.0, 0, 15.5, 1.6, 0.35, 1.6, 0xB04A36); box(S, 4.5, 0.35, 16.0, 0.6, 0.4, 0.6, 0x5E7D6A); box(S, 4.75, 0.75, 16.25, 0.06, 0.9, 0.06, 0x8a6a3f, { cast: false });
+    interactive("study", "ox", ox, new THREE.Vector3(17.6, 4.4, 12.6));
     S.userData.smoke = [];
-    for (let i = 0; i < 6; i++) { const m = box(S, 4.75, 1.8 + i * 0.5, 16.25, 0.14, 0.14, 0.14, 0xEDEBE6, { cast: false }); m.material = new THREE.MeshLambertMaterial({ color: 0xF2F0EA, transparent: true, opacity: 0.6 }); S.userData.smoke.push(m); }
   })();
 
   /* ======================= rendering + interaction ======================= */
@@ -445,8 +467,7 @@
     const t = (now - t0) / 1000;
     {
       if (!reduce) {
-        const cat = R.userData.cat; cat.userData.arm.rotation.z = Math.sin(t * 4) * 0.5 - 0.2;
-        R.userData.lanterns.forEach((L, i) => (L.rotation.z = Math.sin(t * 0.9 + i) * 0.04));
+        const cat = R.userData.cat; cat.userData.arm.rotation.x = Math.sin(t * 3.6) * 0.45 - 0.15;
         S.userData.smoke.forEach((m, i) => { const k = ((t * 0.35 + i / 6) % 1); m.position.y = 1.8 + k * 3.2; m.position.x = 4.82 + Math.sin(k * 6 + i) * 0.25; m.material.opacity = 0.55 * (1 - k); });
         Object.values(markers).forEach((m, i) => { m.position.y = m.userData.base + Math.sin(t * 2 + i) * 0.18; m.rotation.y = t * 1.2 + i; });
       }
@@ -460,7 +481,43 @@
   addEventListener("resize", fitCamera);
   fitCamera();
 
+  /* profile pictures: render each philosopher's head once, for the dinner chat */
+  function avatar(p, bg) {
+    R.updateMatrixWorld(true);
+    const head = p.localToWorld(new THREE.Vector3(0, 4.55, 0.1));
+    const dir = new THREE.Vector3(0, 0, 1).applyQuaternion(p.getWorldQuaternion(new THREE.Quaternion()));
+    const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 60);
+    cam.position.copy(head).addScaledVector(dir, 5.2).add(new THREE.Vector3(0, 0.35, 0));
+    cam.lookAt(head);
+    const prev = R.background; R.background = new THREE.Color(bg);
+    const hidden = Object.values(markers).filter((m) => m.visible); hidden.forEach((m) => (m.visible = false));
+    renderer.setSize(240, 240, false); renderer.render(R, cam);
+    const url = canvas.toDataURL("image/png");
+    R.background = prev; hidden.forEach((m) => (m.visible = true));
+    return url;
+  }
+  const avatars = { kong: avatar(R.userData.people[0], "#F3E2B5"), lao: avatar(R.userData.people[1], "#DCE5D6") };
+  fitCamera();
+
+  /* camera zoom toward an object (for walking into the painting / through the gate) */
+  function zoom(id, from, to, ms) {
+    return new Promise((done) => {
+      if (reduce || !view) return done();
+      const target = markers[id].position.clone().applyMatrix4(camera.matrixWorldInverse);
+      const base = { cx: view.cx + pan.x, cy: view.cy + pan.y, hw: view.halfW, hh: view.halfH };
+      const t0 = performance.now();
+      (function step(now) {
+        const k = Math.min(1, (now - t0) / ms), e0 = from + (to - from) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+        const sc = 1 - 0.86 * e0, cx = base.cx + (target.x - base.cx) * e0, cy = base.cy + (target.y - 1.5 - base.cy) * e0;
+        camera.left = cx - base.hw * sc; camera.right = cx + base.hw * sc; camera.top = cy + base.hh * sc; camera.bottom = cy - base.hh * sc;
+        camera.updateProjectionMatrix();
+        if (k < 1) requestAnimationFrame(step); else done();
+      })(performance.now());
+    });
+  }
+
   window.WORLD = {
+    avatars, zoom, landImg: R.userData.landImg,
     setScene, pickAt, panBy,
     get canPan() { return !!view && view.maxX > 0; },
     get current() { return current; },
